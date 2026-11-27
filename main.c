@@ -62,3 +62,5 @@ int main(void) {
     } while (jogarDeNovo);
 
     CloseWindow();
+    return 0;
+}
