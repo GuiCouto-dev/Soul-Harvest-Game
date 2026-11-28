@@ -2,9 +2,6 @@
 #include <string.h>
 #include "jogo.h"
 
-//Para remover o \r\n de arquivos editados no windows.
-linha[strcspn(linha, "\r\n")] = '\0';
-
 //Função para verificar se o símbolo lido do mapa é valido.
 int simboloValido(char c) {
     return (c == '#' || c == '.' || c == 'P' || c == 'S' || c == 'C' || c == 'R' || c == 'E' || c == 'A');
@@ -66,7 +63,7 @@ if(j->minimoCristais < 0) {
             }
         
         //Recusa símbolos desconhecidos.
-        if (!simboloValido(c)) {
+        if (!simboloValido(j->mapa[i][k])) {
            strcpy(j->mensagem, "Simbolo desconhecido encontrado no mapa!");
             fclose(arquivo);
             return 0;
@@ -80,8 +77,8 @@ if(j->minimoCristais < 0) {
             j->mapa[i][k] = '.'; //Limpa a casa do jogador, já que ele se move e não fica parado.
             }
         else {
-            if (c == 'S') qtdS++;
-            if (c == 'C') totalCristais++;
+            if (j->mapa[i][k] == 'S') qtdS++;
+            if (j->mapa[i][k] == 'C') totalCristais++;
             }
         }
     }
