@@ -4,6 +4,7 @@
 #define MAX_COLUNAS 40
 #define TAM_MSG 80
 
+#include "raylib.h"
 
 /* resultado da partida */
 #define EM_ANDAMENTO 0
@@ -21,6 +22,7 @@ int energia; /* energia inicial vem do arquivo */
 int minimoCristais; /* lido do arquivo */
 int cristais, turnos;
 char mensagem[TAM_MSG]; /* ultima mensagem mostrada na tela */
+Texture2D texJogador;
 } Jogo;
 
 
@@ -29,7 +31,8 @@ int carregarMapa(const char *nomeArquivo, Jogo *j); /* 1 = ok, 0 = erro */
 int telaCabe(Jogo *j); /* ncurses: 1 se mapa + painel cabem */
 void desenharJogo(Jogo *j);
 int movimentoValido(Jogo *j, int comando);
-
+int larguraJanela(Jogo *j);
+int alturaJanela(Jogo *j);
 
 /* jogador.c */
 void moverJogador(int *linha, int *coluna, int comando);

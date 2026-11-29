@@ -1,7 +1,7 @@
-#include <ncurses.h>
 #include <stdio.h>
 #include <string.h>
 #include "jogo.h"
+#include "raylib.h"
 
 #define ARQUIVO_MAPA "mapa1.txt"
 
@@ -9,12 +9,12 @@ int main(void) {
     Jogo jogo;
     int comando, resultado, jogarDeNovo;
 
-    InitWindow(larguraJanela(&jogo), alturaJanela(&jogo),
-        "Expedicao na Ilha dos Algoritmos");
+    InitWindow(larguraJanela(&jogo), alturaJanela(&jogo), "Soul Harvest");
     SetExitKey(KEY_NULL); /* sem isso, a tecla ESC fecha a janela */
     SetTargetFPS(30); /* quadros por segundo, e nao turnos */
 
-    keypad(stdscr, TRUE);
+    // Carrega o PNG do jogador.
+    jogo.texJogador = LoadTexture("jogador.png");
 
     do {
     if (!carregarMapa(ARQUIVO_MAPA, &jogo)) {
@@ -61,6 +61,7 @@ int main(void) {
     jogarDeNovo = mostrarFimDeJogo(&jogo, resultado);
     } while (jogarDeNovo);
 
+    UnloadTexture(jogo.texJogador); //Limpa o png do jogador da memória antes de fechar.
     CloseWindow();
     return 0;
 }

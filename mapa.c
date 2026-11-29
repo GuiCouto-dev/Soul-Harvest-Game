@@ -1,6 +1,10 @@
 #include <stdio.h>
 #include <string.h>
 #include "jogo.h"
+#include "raylib.h"
+
+#define TAM_CASA 40
+#define ALTURA_PAINEL 70
 
 //Função para verificar se o símbolo lido do mapa é valido.
 int simboloValido(char c) {
@@ -106,4 +110,74 @@ if (j->minimoCristais > totalCristais) {
     
 fclose(arquivo);
 return 1;
+}
+
+//Calcula a largura da janela com base nas colunas do mapa.
+int larguraJanela(Jogo *j) {
+    int larguraMapa = j->colunas * TAM_CASA;
+    if (larguraMapa < 480) {
+        return 480;
+    } else {
+        return larguraMapa;
+    }
+}
+
+//Calcula a altura total da janela somando o espaço do mapa e a área do painel superior.
+int alturaJanela(Jogo *j) {
+    return j->linhas * TAM_CASA + ALTURA_PAINEL;
+}
+
+int telaCabe(Jogo *j) {
+    int monitor = GetCurrentMonitor();
+    return (larguraJanela(j) <= GetMonitorWidth(monitor) && alturaJanela(j) <= GetMonitorHeight(monitor));
+}
+
+void desenharJogo(Jogo *j) {
+    BeginDrawing();
+    ClearBackground(RAYWHITE);
+
+    //Painel superior (HUD)
+    DrawText(TextFormat("Combustível: %d  |  Almas: %d/%d  |  Turnos: %d", j->energia, j->cristais, j->minimoCristais, j->turnos), 10, 12, 18, DARKGRAY);
+
+    //Mensagens de feedback (ex: "Movimento invalido!")
+    if (j->mensagem[0] != '\0') {
+        DrawText(j->mensagem, 10, 40, 18, MAROON);
+    }
+
+    //Desenha a grade do mapa
+    for (int i = 0; i < j->linhas; i++) {
+        for (int k = 0; k < j->colunas; k++) {
+            int x = k * TAM_CASA;
+            int y = i * TAM_CASA + ALTURA_PAINEL;
+            char c = j->mapa[i][k];
+
+            Color cor = LIGHTGRAY;
+            if (c == '#') cor = DARKGRAY;
+            else if (c == 'C') cor = SKYBLUE;
+            else if (c == 'S') cor = GREEN;
+            else if (c == 'R') cor = RED;
+            else if (c == 'E') cor = GOLD;
+            else if (c == 'A') cor = PURPLE;
+
+            DrawRectangle(x, y, TAM_CASA - 1, TAM_CASA - 1, cor);
+
+            //Desenha o jogador na posição atual (linhaJ, colunaJ)
+            if (i == j->linhaJ && k == j->colunaJ) {
+                if (j->texJogador.id > 0) {
+                    //Recorte da imagem original (pega a imagem inteira)
+                    Rectangle origem = { 0, 0, (float)j->texJogador.width, (float)j->texJogador.height };
+                    //Onde e de que tamanho desenhar na tela (exatamente no quadrado x, y)
+                    Rectangle destino = { (float)x, (float)y, (float)TAM_CASA, (float)TAM_CASA };
+                    Vector2 pivo = { 0, 0 };
+
+                    DrawTexturePro(j->texJogador, origem, destino, pivo, 0.0f, WHITE);
+                } else {
+                    //Plano B: se não achar o arquivo jogador.png, desenha o círculo azul
+                    DrawCircle(x + TAM_CASA / 2, y + TAM_CASA / 2, TAM_CASA / 3, BLUE);
+                }
+            }
+        }
+    }
+
+    EndDrawing();
 }
