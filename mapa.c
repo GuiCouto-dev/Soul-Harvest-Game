@@ -122,7 +122,7 @@ int larguraJanela(Jogo *j) {
     }
 }
 
-//Calcula a altura total da janela somando o espaço do mapa e a área do painel superior.
+//Calcula a altura total da janela somando o espaço do mapa e a área do painel superior (HUD).
 int alturaJanela(Jogo *j) {
     return j->linhas * TAM_CASA + ALTURA_PAINEL;
 }
@@ -136,7 +136,7 @@ void desenharJogo(Jogo *j) {
     BeginDrawing();
     ClearBackground(RAYWHITE);
 
-    //Painel superior (HUD)
+    //Painel superior (HUD).
     DrawText(TextFormat("Combustível: %d  |  Almas: %d/%d  |  Turnos: %d", j->energia, j->cristais, j->minimoCristais, j->turnos), 10, 12, 18, DARKGRAY);
 
     //Mensagens de feedback (ex: "Movimento invalido!")
@@ -144,7 +144,7 @@ void desenharJogo(Jogo *j) {
         DrawText(j->mensagem, 10, 40, 18, MAROON);
     }
 
-    //Desenha a grade do mapa
+    //Desenha a grade do mapa.
     for (int i = 0; i < j->linhas; i++) {
         for (int k = 0; k < j->colunas; k++) {
             int x = k * TAM_CASA;
@@ -161,15 +161,18 @@ void desenharJogo(Jogo *j) {
 
             DrawRectangle(x, y, TAM_CASA - 1, TAM_CASA - 1, cor);
 
-            //Desenha o jogador na posição atual (linhaJ, colunaJ)
+            //Desenha o jogador na posição atual (linhaJ, colunaJ).
             if (i == j->linhaJ && k == j->colunaJ) {
                 if (j->texJogador.id > 0) {
-                    //Recorte da imagem original (pega a imagem inteira)
+
+                    //Recorte da imagem original (pega a imagem do jogador inteira).
                     Rectangle origem = { 0, 0, (float)j->texJogador.width, (float)j->texJogador.height };
+
                     //Onde e de que tamanho desenhar na tela (exatamente no quadrado x, y)
                     Rectangle destino = { (float)x, (float)y, (float)TAM_CASA, (float)TAM_CASA };
                     Vector2 pivo = { 0, 0 };
-
+                    
+                    //Desenha o jogador.
                     DrawTexturePro(j->texJogador, origem, destino, pivo, 0.0f, WHITE);
                 } else {
                     //Plano B: se não achar o arquivo jogador.png, desenha o círculo azul
