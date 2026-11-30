@@ -3,6 +3,7 @@
 #include "jogo.h"
 #include "raylib.h"
 
+//defines para calcular o tamanho da janela do jogo (TAM_CASA é o tamanho das casas do jogo e altura é do painel superior (HUD))
 #define TAM_CASA 40
 #define ALTURA_PAINEL 70
 
