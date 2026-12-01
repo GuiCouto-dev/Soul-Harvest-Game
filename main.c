@@ -42,9 +42,9 @@ int main(void) {
             moverJogador(&jogo.linhaJ, &jogo.colunaJ, comando);
             jogo.energia--;
             jogo.turnos++;
-            processarCasa(&jogo);
+            // processarCasa(&jogo);
 
-            if (chegouNaSaida(&jogo)) {
+            if (0 /*chegouNaSaida(&jogo) */) {
                 if (jogo.cristais >= jogo.minimoCristais) {
                     resultado = VITORIA;
                 } else {
@@ -58,7 +58,7 @@ int main(void) {
             strcpy(jogo.mensagem, "Movimento invalido!");
         }
     }
-    jogarDeNovo = mostrarFimDeJogo(&jogo, resultado);
+    jogarDeNovo = true; // mostrarFimDeJogo(&jogo, resultado);
     } while (jogarDeNovo);
 
     UnloadTexture(jogo.texJogador); //Limpa o png do jogador da memória antes de fechar.

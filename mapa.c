@@ -185,3 +185,30 @@ void desenharJogo(Jogo *j) {
 
     EndDrawing();
 }
+
+int movimentoValido(Jogo *j, int comando) {
+    int x=0;
+    switch (comando) {
+        case 'w': // se o comando for para cima, checa a linha acima do jogador
+        case 'W':
+            if (j->mapa[j->linhaJ-1][j->colunaJ] != '#') // retorna true ou false, false se o char na posicao acima for igual a #
+                x=1;
+            break;
+        case 's': // se o comando for para baixo, checa a linha abaixo do jogador
+        case 'S':
+            if (j->mapa[j->linhaJ+1][j->colunaJ] != '#')
+                x=1;
+            break;
+        case 'a': // se o comando for para esquerda, checa a coluna a esquerda do jogador
+        case 'A':
+            if (j->mapa[j->linhaJ][j->colunaJ-1] != '#')
+                x=1;
+            break;
+        case 'd': // se o comando for para direita, checa a coluna a direita
+        case 'D':
+            if (j->mapa[j->linhaJ][j->colunaJ+1] != '#')
+                x=1;
+            break;
+    }
+    return x;
+}

@@ -36,7 +36,7 @@ int alturaJanela(Jogo *j);
 
 /* jogador.c */
 void moverJogador(int *linha, int *coluna, int comando);
-
+int esperarTecla(Jogo *j, int telaFinal, int resultado);
 
 
 /* eventos.c */
