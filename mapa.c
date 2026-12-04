@@ -133,6 +133,19 @@ int telaCabe(Jogo *j) {
     return (larguraJanela(j) <= GetMonitorWidth(monitor) && alturaJanela(j) <= GetMonitorHeight(monitor));
 }
 
+//Função auxiliar para desenhar qualquer textura ajustada ao tamanho de uma casa e deixar o laço de desenhar a grade do mapa mais legível.
+void desenharSprite(Texture2D tex, int x, int y, Color corReserva) {
+    if (tex.id > 0) {
+        Rectangle origem = { 0, 0, (float)tex.width, (float)tex.height };
+        Rectangle destino = { (float)x, (float)y, (float)TAM_CASA, (float)TAM_CASA };
+        Vector2 pivo = { 0, 0 };
+        DrawTexturePro(tex, origem, destino, pivo, 0.0f, WHITE);
+    } else {
+        //Caso o arquivo .png não seja encontrado, desenha um quadrado colorido no lugar.
+        DrawRectangle(x, y, TAM_CASA - 1, TAM_CASA - 1, corReserva);
+    }
+}
+
 void desenharJogo(Jogo *j) {
     BeginDrawing();
     ClearBackground(RAYWHITE);
@@ -152,31 +165,22 @@ void desenharJogo(Jogo *j) {
             int y = i * TAM_CASA + ALTURA_PAINEL;
             char c = j->mapa[i][k];
 
-            Color cor = LIGHTGRAY;
-            if (c == '#') cor = DARKGRAY;
-            else if (c == 'C') cor = SKYBLUE;
-            else if (c == 'S') cor = GREEN;
-            else if (c == 'R') cor = RED;
-            else if (c == 'E') cor = GOLD;
-            else if (c == 'A') cor = PURPLE;
+            if (c == '#') {
+                desenharSprite(j->texParede, x, y, DARKGRAY);
+            } else if (c == 'C') {
+                desenharSprite(j->texAlma, x, y, SKYBLUE);
+            } else if (c == 'S') {
+                desenharSprite(j->texSaida, x, y, GREEN);
+            } else {
+                // Para '.' e qualquer outra casa transitável, desenha o chão
+                desenharSprite(j->texChao, x, y, LIGHTGRAY);
+            }
 
-            DrawRectangle(x, y, TAM_CASA - 1, TAM_CASA - 1, cor);
-
-            //Desenha o jogador na posição atual (linhaJ, colunaJ).
+            // Desenha o jogador por cima da casa atual (linhaJ, colunaJ)
             if (i == j->linhaJ && k == j->colunaJ) {
                 if (j->texJogador.id > 0) {
-
-                    //Recorte da imagem original (pega a imagem do jogador inteira).
-                    Rectangle origem = { 0, 0, (float)j->texJogador.width, (float)j->texJogador.height };
-
-                    //Onde e de que tamanho desenhar na tela (exatamente no quadrado x, y)
-                    Rectangle destino = { (float)x, (float)y, (float)TAM_CASA, (float)TAM_CASA };
-                    Vector2 pivo = { 0, 0 };
-                    
-                    //Desenha o jogador.
-                    DrawTexturePro(j->texJogador, origem, destino, pivo, 0.0f, WHITE);
+                    desenharSprite(j->texJogador, x, y, BLUE);
                 } else {
-                    //Plano B: se não achar o arquivo jogador.png, desenha o círculo azul
                     DrawCircle(x + TAM_CASA / 2, y + TAM_CASA / 2, TAM_CASA / 3, BLUE);
                 }
             }

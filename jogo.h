@@ -23,6 +23,10 @@ int minimoCristais; /* lido do arquivo */
 int cristais, turnos;
 char mensagem[TAM_MSG]; /* ultima mensagem mostrada na tela */
 Texture2D texJogador;
+Texture2D texChao;
+Texture2D texParede;
+Texture2D texAlma;
+Texture2D texSaida; 
 } Jogo;
 
 
@@ -33,6 +37,7 @@ void desenharJogo(Jogo *j);
 int movimentoValido(Jogo *j, int comando);
 int larguraJanela(Jogo *j);
 int alturaJanela(Jogo *j);
+void desenharSprite(Texture2D tex, int x, int y, Color corReserva);
 
 /* jogador.c */
 void moverJogador(int *linha, int *coluna, int comando);
