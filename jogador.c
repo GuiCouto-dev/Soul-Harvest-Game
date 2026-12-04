@@ -32,15 +32,13 @@ int esperarTecla(Jogo *j, int telaFinal, int resultado) {
     int tecla;
 
     while (!WindowShouldClose()) {
-        BeginDrawing();
         if (telaFinal) {
             printf("%d", resultado); // REMOVER DEPOIS
             // mostrarFimDeJogo(j, resultado);
         } else {
             desenharJogo(j);
         }
-            EndDrawing();
-
+        
         tecla = GetKeyPressed(); /* letras chegam sempre em maiuscula */
         if (tecla != 0) {
         return tecla;
