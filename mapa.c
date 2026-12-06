@@ -32,7 +32,7 @@ j->turnos = 0;
 
 //Lê as dimensões do mapa (linhas e colunas) e a energia e o minimo de Cristais do mapa1.txt.
     if (fscanf(arquivo, "%d %d %d %d ", &j->linhas, &j->colunas, &j->energia, &j->minimoCristais) != 4) {
-        strcpy(j->mensagem, "Erro ao ler o arquivo do mapa!");
+        strcpy(j->mensagem, "Erro ao ler as dimensões do mapa, energia e o mínimo de cristais!");
         fclose(arquivo);
         return 0;
     }
