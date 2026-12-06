@@ -21,7 +21,7 @@ void processarCasa(Jogo *j) {
             j->energia = j->energiaMax; //Trava no teto máximo.
         }
         *casa = '.'; //Remove a recuperação de energia da casa que o jogador acabou de pegar.
-        strcpy(j->mensagem, "Recuperação! O Motoqueiro Fantasma absorve as chamas do submundo para alimentar a moto e o corpo! (+5 de combustível)");
+        strcpy(j->mensagem, "Recuperação! O Motoqueiro Fantasma absorve as chamas do submundo! (+5 de combustível)");
     
     } else if (*casa == 'A') {
         j->energia-=3;
@@ -61,7 +61,7 @@ void processarCasa(Jogo *j) {
         if (j->cristais < j->minimoCristais) {
             j->cristais = j->minimoCristais; //Completa as almas exigidas para o final.
         }
-        snprintf(j->mensagem, TAM_MSG, "Pacto com Galactus! Almas completas (%d/%d) — Vá para a saida!", j->cristais, j->minimoCristais);
+        snprintf(j->mensagem, TAM_MSG, "Pacto com Galactus! Almas completas (%d/%d) Vá para a saida!", j->cristais, j->minimoCristais);
         break;
         }
     

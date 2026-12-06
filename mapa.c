@@ -149,7 +149,6 @@ void desenharSprite(Texture2D tex, int x, int y, Color corReserva) {
 }
 
 void desenharJogo(Jogo *j) {
-    BeginDrawing();
     ClearBackground(RAYWHITE);
 
     //Painel superior (HUD).
@@ -176,7 +175,7 @@ void desenharJogo(Jogo *j) {
             } else if (c == 'A') {
                 desenharSprite(j->texArmadilha, x, y, BLUE);
             } else if (c == 'R') {
-                desenharSprite(j->texEvento, x, y, DARKGREEN);
+                desenharSprite(j->texRecuperacao, x, y, DARKGREEN);
             } else if (c == 'E') {
                 desenharSprite(j->texEvento, x, y, BLACK);
             } else {
@@ -194,8 +193,6 @@ void desenharJogo(Jogo *j) {
             }
         }
     }
-
-    EndDrawing();
 }
 
 int movimentoValido(Jogo *j, int comando) {

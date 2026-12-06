@@ -21,7 +21,7 @@ int main(void) {
 
     InitWindow(larguraJanela(&jogo), alturaJanela(&jogo), "Soul Harvest");
     SetExitKey(KEY_NULL); /* sem isso, a tecla ESC fecha a janela */
-    SetTargetFPS(30); /* quadros por segundo, e nao turnos */
+    SetTargetFPS(60); /* quadros por segundo, e nao turnos */
 
     if (!telaCabe(&jogo)) {
         CloseWindow();

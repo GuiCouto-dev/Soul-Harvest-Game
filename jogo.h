@@ -52,4 +52,5 @@ int esperarTecla(Jogo *j, int telaFinal, int resultado);
 void processarCasa(Jogo *j); /* cristal/evento; atualiza mensagem */
 int chegouNaSaida(Jogo *j);
 int mostrarFimDeJogo(Jogo *j, int resultado);
+void desenharFimDeJogo(Jogo *j, int resultado); //Desenha a tela de fim de jogo.
 #endif
