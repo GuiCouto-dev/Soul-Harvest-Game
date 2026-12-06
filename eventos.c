@@ -94,8 +94,7 @@ void desenharFimDeJogo(Jogo *j, int resultado) {
 
     DrawText(titulo, 30, 35, 22, corTitulo);
 
-    DrawText(TextFormat("Almas coletadas: %d (minimo exigido: %d)",
-             j->cristais, j->minimoCristais), 30, 90, 20, BLACK);
+    DrawText(TextFormat("Almas coletadas: %d (minimo exigido: %d)", j->cristais, j->minimoCristais), 30, 90, 20, BLACK);
     DrawText(TextFormat("Turnos: %d", j->turnos), 30, 125, 20, BLACK);
     DrawText(TextFormat("Combustivel restante: %d", j->energia), 30, 160, 20, BLACK);
 
