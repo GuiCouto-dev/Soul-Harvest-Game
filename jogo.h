@@ -28,6 +28,9 @@ Texture2D texChao;
 Texture2D texParede;
 Texture2D texAlma;
 Texture2D texSaida; 
+Texture2D texEvento;
+Texture2D texArmadilha;
+Texture2D texRecuperacao;
 } Jogo;
 
 

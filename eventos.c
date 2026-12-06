@@ -10,7 +10,7 @@
 void processarCasa(Jogo *j) {
     char *casa = &j->mapa[j->linhaJ][j->colunaJ];
 
-    if(casa == 'C') {
+    if(*casa == 'C') {
         j->cristais++;
         *casa = '.'; //Remove a alma da casa que o jogador acabou de pegar.
         snprintf(j->mensagem, TAM_MSG, "Voce coletou uma alma! (%d/%d)", j->cristais, j->minimoCristais); //Usei "snprintf" pois aceita colocar variável %d, já o strcpy só aceita mensagens fixas.

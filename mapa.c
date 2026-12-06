@@ -173,12 +173,18 @@ void desenharJogo(Jogo *j) {
                 desenharSprite(j->texAlma, x, y, SKYBLUE);
             } else if (c == 'S') {
                 desenharSprite(j->texSaida, x, y, GREEN);
+            } else if (c == 'A') {
+                desenharSprite(j->texArmadilha, x, y, BLUE);
+            } else if (c == 'R') {
+                desenharSprite(j->texEvento, x, y, DARKGREEN);
+            } else if (c == 'E') {
+                desenharSprite(j->texEvento, x, y, BLACK);
             } else {
-                // Para '.' e qualquer outra casa transitável, desenha o chão
+                //Para '.' e qualquer outra casa transitável, desenha o chão.
                 desenharSprite(j->texChao, x, y, LIGHTGRAY);
             }
 
-            // Desenha o jogador por cima da casa atual (linhaJ, colunaJ)
+            //Desenha o jogador por cima da casa atual (linhaJ, colunaJ).
             if (i == j->linhaJ && k == j->colunaJ) {
                 if (j->texJogador.id > 0) {
                     desenharSprite(j->texJogador, x, y, BLUE);

@@ -35,6 +35,9 @@ int main(void) {
     jogo.texParede  = LoadTexture("parede.png");
     jogo.texAlma    = LoadTexture("alma.png");
     jogo.texSaida   = LoadTexture("saida.png");
+    jogo.texArmadilha = LoadTexture("armadilha.png");
+    jogo.texEvento = LoadTexture("evento.png");
+    jogo.texRecuperacao = LoadTexture("recuperacao.png");
 
     //Mantém o png nítido sem borrar, com "Texture_filter_point" a raylib não mistura nenhuma cor, ela simplesmente copia a cor exata do pixel original para preencher o espaço esticado.
     SetTextureFilter(jogo.texJogador, TEXTURE_FILTER_POINT);
@@ -42,6 +45,9 @@ int main(void) {
     SetTextureFilter(jogo.texParede,  TEXTURE_FILTER_POINT);
     SetTextureFilter(jogo.texAlma,    TEXTURE_FILTER_POINT);
     SetTextureFilter(jogo.texSaida,   TEXTURE_FILTER_POINT);
+    SetTextureFilter(jogo.texArmadilha, TEXTURE_FILTER_POINT);
+    SetTextureFilter(jogo.texEvento, TEXTURE_FILTER_POINT);
+    SetTextureFilter(jogo.texRecuperacao, TEXTURE_FILTER_POINT);
 
     int primeiraPartida = 1;
 
@@ -70,9 +76,9 @@ int main(void) {
                 moverJogador(&jogo.linhaJ, &jogo.colunaJ, comando);
                 jogo.energia--;
                 jogo.turnos++;
-                // processarCasa(&jogo);
+                processarCasa(&jogo);
 
-                if (0 /*chegouNaSaida(&jogo) */) {
+                if (chegouNaSaida(&jogo)) {
                     if (jogo.cristais >= jogo.minimoCristais) {
                         resultado = VITORIA;
                     } else {
@@ -90,7 +96,7 @@ int main(void) {
         if (WindowShouldClose()) {
             jogarDeNovo = 0;
         } else {
-            jogarDeNovo = 1; // mostrarFimDeJogo(&jogo, resultado);
+            jogarDeNovo = mostrarFimDeJogo(&jogo, resultado);
         }
     } while (jogarDeNovo);
 
@@ -100,6 +106,9 @@ int main(void) {
     UnloadTexture(jogo.texParede);
     UnloadTexture(jogo.texAlma);
     UnloadTexture(jogo.texSaida);
+    UnloadTexture(jogo.texArmadilha);
+    UnloadTexture(jogo.texEvento);
+    UnloadTexture(jogo.texRecuperacao);
     CloseWindow();
     return 0;
 }
