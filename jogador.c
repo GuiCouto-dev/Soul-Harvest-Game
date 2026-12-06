@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "jogo.h"
+#include "raylib.h"
 
 void moverJogador(int *linha, int *coluna, int comando) { 
     switch (comando) {

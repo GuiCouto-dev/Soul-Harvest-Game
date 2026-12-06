@@ -37,6 +37,8 @@ j->turnos = 0;
         return 0;
     }
 
+    j->energiaMax = j->energia; //Define a energia inicial como o teto máximo.
+
 //Verifica se as dimensões do mapa estão dentro do padrão estabelecido.
     if (j->linhas < 1 || j->linhas > MAX_LINHAS || j->colunas < 1 || j->colunas > MAX_COLUNAS) {
         strcpy(j->mensagem, "Dimensoes do mapa invalidas!");

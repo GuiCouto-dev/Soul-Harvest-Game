@@ -3,11 +3,16 @@
 #include "jogo.h"
 #include "raylib.h"
 
+//Bibliotecas para gerar números aleatórios para eventos aleatórios:
+#include <stdlib.h>
+#include <time.h>
+
 #define ARQUIVO_MAPA "mapa1.txt"
 
 int main(void) {
     Jogo jogo;
     int comando, resultado, jogarDeNovo;
+    srand(time(NULL)); //Devolve a hora atual do relógio do sistema em segundos para os eventos aleatórios.
 
     if (!carregarMapa(ARQUIVO_MAPA, &jogo)) {
         printf("Erro ao carregar %s: %s.\n", ARQUIVO_MAPA, jogo.mensagem);

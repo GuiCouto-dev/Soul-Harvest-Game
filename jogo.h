@@ -19,6 +19,7 @@ char mapa[MAX_LINHAS][MAX_COLUNAS];
 int linhas, colunas; /* dimensoes lidas do arquivo */
 int linhaJ, colunaJ; /* posicao atual do jogador */
 int energia; /* energia inicial vem do arquivo */
+int energiaMax; /*Guarda o teto máximo lido do arquivo.*/
 int minimoCristais; /* lido do arquivo */
 int cristais, turnos;
 char mensagem[TAM_MSG]; /* ultima mensagem mostrada na tela */
