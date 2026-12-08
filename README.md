@@ -61,7 +61,7 @@ O jogo aceita tanto as teclas **WASD** (maiúsculas ou minúsculas) quanto as **
 
  ## Divisão de Responsabilidades
 
-* **[Guilherme Couto]:** Desenvolvimento completo do módulo `mapa.c` (leitura e validação do arquivo de mapa, cálculo das dimensões da janela, verificação de colisões/limites e renderização gráfica da grade e do HUD) e integração das texturas `.png` na estrutura `Jogo` em `jogo.h`.
+* **[Guilherme Couto]:** Desenvolvimento do módulo `mapa.c` (leitura e validação do arquivo de mapa, cálculo das dimensões da janela, verificação de colisões/limites e renderização gráfica da grade e do HUD) e integração das texturas `.png` na estrutura `Jogo` em `jogo.h`.
 * **[Rafael D'avila]:** Desenvolvimento do módulo `jogador.c` (lógica de movimentação do personagem e captura/filtragem de entrada do teclado) e criação da arte dos sprites `.png` utilizados no jogo.
 * **Trabalho em conjunto (ambos):** Desenvolvimento e integração do fluxo principal em `main.c` (carregamento das texturas, loop de turnos e reinício da partida) e implementação das mecânicas, eventos aleatórios e tela de encerramento em `eventos.c`.
 
