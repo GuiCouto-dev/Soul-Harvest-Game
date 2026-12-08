@@ -16,12 +16,12 @@ void processarCasa(Jogo *j) {
         snprintf(j->mensagem, TAM_MSG, "Voce coletou uma alma! (%d/%d)", j->cristais, j->minimoCristais); //Usei "snprintf" pois aceita colocar variável %d, já o strcpy só aceita mensagens fixas.
     
     } else if (*casa == 'R') {
-        j->energia+=5;
+        j->energia+=8;
         if (j->energia > j->energiaMax) {
             j->energia = j->energiaMax; //Trava no teto máximo.
         }
         *casa = '.'; //Remove a recuperação de energia da casa que o jogador acabou de pegar.
-        strcpy(j->mensagem, "Fogo Infernal! Combustivel +5.");
+        strcpy(j->mensagem, "Fogo Infernal! Combustivel +8.");
     
     } else if (*casa == 'A') {
         j->energia-=3;
