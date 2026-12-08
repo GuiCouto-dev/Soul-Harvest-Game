@@ -83,7 +83,7 @@ int main(void) {
                     if (jogo.cristais >= jogo.minimoCristais) {
                         resultado = VITORIA;
                     } else {
-                        strcpy(jogo.mensagem, "Cristais insuficientes para sair!");
+                        strcpy(jogo.mensagem, "Almas insuficientes para sair!");
                     }
                 }
                 if (resultado == EM_ANDAMENTO && jogo.energia <= 0) {
