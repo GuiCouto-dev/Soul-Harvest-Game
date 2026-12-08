@@ -41,11 +41,8 @@ void processarCasa(Jogo *j) {
             break;
         
         case 1:
-            j->energia+= 6;
-            if (j->energia > j->energiaMax) {
-                    j->energia = j->energiaMax; //Trava no teto máximo.
-            }
-            strcpy(j->mensagem, "Chama do Submundo! Combustivel +6.");
+            j->jogadorIntangivel = 1;
+            strcpy(j->mensagem, "Pacto da intangibilidade! Agora é possível atravessar paredes.");
             break;
 
         case 2:
@@ -58,10 +55,8 @@ void processarCasa(Jogo *j) {
              break;       
             
         case 3:
-        if (j->cristais < j->minimoCristais) {
-            j->cristais = j->minimoCristais; //Completa as almas exigidas para o final.
-        }
-        snprintf(j->mensagem, TAM_MSG, "Pacto com Galactus! Almas completas (%d/%d) Va para a saida!", j->cristais, j->minimoCristais);
+        invocaArmadilhas(j);
+        snprintf(j->mensagem, TAM_MSG, "Armadilha! Boa sorte tentando escapar desta!");
         break;
         }
     
@@ -109,4 +104,19 @@ int mostrarFimDeJogo(Jogo *j, int resultado) {
         tecla = esperarTecla(j, 1, resultado);
     } while (tecla != KEY_R && tecla != KEY_Q);
     return tecla == KEY_R;
+}
+
+void invocaArmadilhas(Jogo *j) {
+    if (j->linhaJ > 0 && j->mapa[j->linhaJ - 1][j->colunaJ] == '.') // checa se a casa acima esta livre e dentro dos limites, se sim, coloca uma armadilha
+        j->mapa[j->linhaJ - 1][j->colunaJ] = 'A';
+    
+    if (j->linhaJ < j->linhas - 1 && j->mapa[j->linhaJ + 1][j->colunaJ] == '.') // checa se a casa abaixo esta livre e dentro dos limites, se sim, coloca uma armadilha
+        j->mapa[j->linhaJ + 1][j->colunaJ] = 'A';
+    
+    if (j->colunaJ > 0 && j->mapa[j->linhaJ][j->colunaJ - 1] == '.') // checa se a casa a esquerda esta livre e dentro dos limites, se sim, coloca uma armadilha
+        j->mapa[j->linhaJ][j->colunaJ - 1] = 'A';
+    
+    if (j->colunaJ < j->colunas - 1 && j->mapa[j->linhaJ][j->colunaJ + 1] == '.') // checa se a casa a direita esta livre e dentro dos limites, se sim, coloca uma armadilha
+        j->mapa[j->linhaJ][j->colunaJ + 1] = 'A';
+    
 }

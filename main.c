@@ -64,6 +64,7 @@ int main(void) {
         jogo.cristais = 0;
         jogo.turnos = 0;
         jogo.mensagem[0] = '\0';
+        jogo.jogadorIntangivel = 0;
         resultado = EM_ANDAMENTO;
 
         while (resultado == EM_ANDAMENTO && !WindowShouldClose()) {

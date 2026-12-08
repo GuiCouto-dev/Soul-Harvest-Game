@@ -22,6 +22,7 @@ int energia; /* energia inicial vem do arquivo */
 int energiaMax; /*Guarda o teto máximo lido do arquivo.*/
 int minimoCristais; /* lido do arquivo */
 int cristais, turnos;
+int jogadorIntangivel; /* 0 = normal, 1 = atravessa paredes */
 char mensagem[TAM_MSG]; /* ultima mensagem mostrada na tela */
 Texture2D texJogador;
 Texture2D texChao;
@@ -53,4 +54,5 @@ void processarCasa(Jogo *j); /* cristal/evento; atualiza mensagem */
 int chegouNaSaida(Jogo *j);
 int mostrarFimDeJogo(Jogo *j, int resultado);
 void desenharFimDeJogo(Jogo *j, int resultado); //Desenha a tela de fim de jogo.
+void invocaArmadilhas(Jogo *j); // invoca armadilhas ao redor do jogador no evento aleatorio
 #endif

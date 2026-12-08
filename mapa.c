@@ -197,27 +197,52 @@ void desenharJogo(Jogo *j) {
 
 int movimentoValido(Jogo *j, int comando) {
     int x=0;
-    switch (comando) {
-        case 'w': // se o comando for para cima, checa a linha acima do jogador
-        case 'W':
-            if (j->mapa[j->linhaJ-1][j->colunaJ] != '#') // retorna true ou false, false se o char na posicao acima for igual a #
-                x=1;
-            break;
-        case 's': // se o comando for para baixo, checa a linha abaixo do jogador
-        case 'S':
-            if (j->mapa[j->linhaJ+1][j->colunaJ] != '#')
-                x=1;
-            break;
-        case 'a': // se o comando for para esquerda, checa a coluna a esquerda do jogador
-        case 'A':
-            if (j->mapa[j->linhaJ][j->colunaJ-1] != '#')
-                x=1;
-            break;
-        case 'd': // se o comando for para direita, checa a coluna a direita
-        case 'D':
-            if (j->mapa[j->linhaJ][j->colunaJ+1] != '#')
-                x=1;
-            break;
+    if(j->jogadorIntangivel == 0){ // se o jogador nao estiver intangivel, checa paredes
+        switch (comando) {
+            case 'w': // se o comando for para cima, checa a linha acima do jogador
+            case 'W':
+                if (j->mapa[j->linhaJ-1][j->colunaJ] != '#') // retorna true ou false, false se o char na posicao acima for igual a #
+                    x=1;
+                break;
+            case 's': // se o comando for para baixo, checa a linha abaixo do jogador
+            case 'S':
+                if (j->mapa[j->linhaJ+1][j->colunaJ] != '#')
+                    x=1;
+                break;
+            case 'a': // se o comando for para esquerda, checa a coluna a esquerda do jogador
+            case 'A':
+                if (j->mapa[j->linhaJ][j->colunaJ-1] != '#')
+                    x=1;
+                break;
+            case 'd': // se o comando for para direita, checa a coluna a direita
+            case 'D':
+                if (j->mapa[j->linhaJ][j->colunaJ+1] != '#')
+                    x=1;
+                break;
+        }
+    } else {
+        switch (comando) { // se o jogador estiver intangivel, checa somente os limites do mapa
+            case 'w': // se o comando for para cima, checa a linha acima do jogador
+            case 'W':
+                if ((j->linhaJ)-1 != 0) // se o comando for para cima, checa a linha acima do jogador, se nao for o limite do mapa, devolve 1
+                    x=1;
+                break;
+            case 's': // se o comando for para baixo, 
+            case 'S':
+                if ((j->linhaJ)+1 != (j->linhas)-1) // se o comando for para baixo, checa a linha abaixo do jogador, se nao for o limite do mapa, devolve 1
+                    x=1;
+                break;
+            case 'a': 
+            case 'A':
+                if ((j->colunaJ)-1 != 0) // se o comando for para esquerda, checa a coluna a esquerda do jogador, se nao for o limite do mapa, devolve 1
+                    x=1;
+                break;
+            case 'd': 
+            case 'D':
+                if ((j->colunaJ)+1 != (j->colunas)-1) // se o comando for para direita, checa a coluna a direita do jogador, se nao for o limite do mapa, devolve 1
+                    x=1;
+                break;
+        }
     }
     return x;
 }
