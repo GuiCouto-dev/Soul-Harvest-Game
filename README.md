@@ -51,17 +51,17 @@ O jogo aceita tanto as teclas WASD quanto as setas direcionais para movimentaç�
 * **`R` (Recuperação):** Restaura +8 de combustível e transforma a casa em chão `.`.
 * **`A` (Armadilha):** Causa dano de -3 de combustível e transforma a casa em chão `.`.
 * **`E` (Evento Aleatório):** Sorteia 1 entre 4 efeitos possíveis e transforma a casa em chão `.`:
-  1. **Olhar da Penitência (Evento 1):** Concede +1 alma extra.
-  2. **Pacto da Intangibilidade (Evento 2):** Permite que o jogador atravesse paredes (`#`) até o fim da partida.
-  3. **Pacto de Mefisto (Evento 3):** Concede +1 alma, mas consome -3 de combustível.
-  4. **Invocação de Armadilhas (Evento 4):** Espalha novas armadilhas (`A`) nas casas adjacentes ao redor do jogador.
+  1. **Olhar da Penitência:** Concede +1 alma extra.
+  2. **Pacto da Intangibilidade:** Permite que o jogador atravesse paredes (`#`) até o fim da partida.
+  3. **Pacto de Mefisto:** Concede +1 alma, mas consome -3 de combustível.
+  4. **Invocação de Armadilhas:** Espalha novas armadilhas (`A`) nas casas adjacentes ao redor do jogador.
 * **`S` (Saída):** Conclui a fase com Vitória caso o jogador já tenha coletado o mínimo exigido de 5 almas, caso contrário, informa quantas almas ainda faltam para escapar.
 
  ## Divisão de Responsabilidades
 
-* **Guilherme Couto:** Desenvolvimento do módulo `mapa.c` (leitura e validação do arquivo de mapa, cálculo das dimensões da janela, verificação de colisões/limites e renderização gráfica da grade e do HUD) e integração das texturas `.png` na estrutura `Jogo` em `jogo.h`.
-* **Rafael D'avila:** Desenvolvimento do módulo `jogador.c` (lógica de movimentação do personagem e captura/filtragem de entrada do teclado) e criação da arte dos sprites `.png` utilizados no jogo.
-* **Trabalho em conjunto:** Desenvolvimento e integração do fluxo principal em `main.c` (carregamento das texturas, loop de turnos e reinício da partida) e implementação das mecânicas, eventos aleatórios e tela de encerramento em `eventos.c`.
+* **Guilherme Couto:** Desenvolvimento do módulo `mapa.c` e integração das texturas `.png` na estrutura `Jogo` em `jogo.h`.
+* **Rafael D'avila:** Desenvolvimento do módulo `jogador.c`  e criação da arte dos sprites `.png` utilizados no jogo.
+* **Trabalho em conjunto:** Desenvolvimento e integração do fluxo principal em `main.c` e implementação das mecânicas, eventos aleatórios e tela de encerramento em `eventos.c`.
 
 ## Extensões
 
@@ -105,6 +105,6 @@ Abaixo estão os testes de validação executados sobre o jogo **Soul Harvest**,
 | **6. Eventos aleatórios (`E`)** | Ativação de casas `E` em múltiplas partidas. | Sorteio variado entre os 4 eventos. | Os 4 efeitos ocorreram conforme esperado, incluindo atravessar paredes (`#`) na intangibilidade e surgimento de `A` ao redor. | **Ok** |
 | **7. Condição de saída antecipada (`S`)** | Chegada na casa `S` com menos de 5 almas coletadas. | Impedir a vitória e informar quantas almas ainda faltam. | O jogo exibiu aviso com a quantidade de almas restantes e permitiu continuar explorando o mapa. | **Ok** |
 | **8. Condição de Vitória (`S`)** | Chegada na casa `S` com `5` ou mais almas coletadas. | Encerramento da partida com tela de Vitória e estatísticas finais. | Tela de Vitória exibida com total de almas, turnos e combustível restante, permitindo reiniciar (`R`) ou sair (`Q`). | **Ok** |
-| **9. Condição de Derrota** | Movimentação até zerar o combustível (`0`) antes de vencer. | Encerramento imediato da partida com tela de Derrota. | Tela de Derrota exibida assim que o combustível chegou a `0`. | **Ok** |
-| **10. Desistência e reinício (`Q` / `R`)** | Pressionar `Q` durante a partida e `R` na tela de encerramento. | `Q` encerra com tela de Desistência; `R` recarrega o mapa e reinicia o estado do jogo. | Fluxo de desistência e reinício funcionando. | **Aprovado** |
+| **9. Condição de Derrota** | Movimentação até zerar o combustível (`0`) antes de vencer. | Encerramento imediato da partida com tela de Derrota. | Tela de Derrota exibida assim que o combustível chegou a S. | **Ok** |
+| **10. Desistência e reinício (`Q` / `R`)** | Pressionar `Q` durante a partida e `R` na tela de encerramento. | `Q` encerra com tela de Desistência; `R` recarrega o mapa e reinicia o estado do jogo. | Fluxo de desistência e reinício funcionando. | **Ok** |
 | **11. Validação de mapas inválidos** | Teste com mapa contendo menos `C` que o mínimo exigido no cabeçalho e mapa excedendo `20 × 40`. | Recusa do mapa com mensagem de erro clara no terminal antes de abrir o loop principal. | O jogo detectou a inconsistência na leitura do arquivo e encerrou de forma controlada informando o motivo. | **Ok** |
