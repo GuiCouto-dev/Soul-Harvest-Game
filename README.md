@@ -1,4 +1,4 @@
-# Soul Harvest — Ghost Rider
+# Soul Harvest: Ghost Rider
 
 Jogo de exploração em grade 2D desenvolvido em linguagem **C** com a biblioteca gráfica **Raylib**. O jogador controla o Motoqueiro Fantasma através de corredores do submundo, gerenciando seu combustível enquanto coleta almas perdidas para conseguir alcançar a saída antes que seu combustível acabe.
 
